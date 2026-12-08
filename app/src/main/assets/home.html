@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X50 TV</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0d0f14; color: #fff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; padding: 3vh 3vw; gap: 2.5vh; }
+  header { display: flex; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 5vh; font-weight: 700; letter-spacing: .02em; }
+  #clock { font-size: 4vh; color: #9aa3b2; font-variant-numeric: tabular-nums; }
+  .grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr; gap: 2.5vh 2vw; }
+  a.tile { display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 2.5vh 2vw; border-radius: 2.2vh; text-decoration: none; color: #fff;
+    font-size: 4.2vh; font-weight: 600; position: relative; overflow: hidden; }
+  a.tile:active { transform: scale(.97); filter: brightness(1.2); }
+  a.tile span { font-size: 2.4vh; font-weight: 400; opacity: .8; margin-top: .6vh; }
+  a.tile .icon { position: absolute; top: 2vh; left: 2vw; font-size: 6vh; }
+  .yt { background: linear-gradient(135deg, #e53935, #8e1212); }
+  .ytm { background: linear-gradient(135deg, #c2185b, #4a0a28); }
+  .tonton { background: linear-gradient(135deg, #f57c00, #7a3b00); }
+  .dm { background: linear-gradient(135deg, #1e63d6, #0b2a63); }
+  .twitch { background: linear-gradient(135deg, #7b3fe4, #33166b); }
+  .google { background: linear-gradient(135deg, #2e7d32, #10391a); }
+  footer { font-size: 2.3vh; color: #8a93a3; text-align: center; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>X50 TV</h1>
+    <div id="clock"></div>
+  </header>
+
+  <div class="grid">
+    <a class="tile yt" href="https://m.youtube.com/"><div class="icon">▶</div>YouTube<span>Video &amp; live</span></a>
+    <a class="tile ytm" href="https://music.youtube.com/"><div class="icon">♫</div>YouTube Music<span>Lagu &amp; playlist</span></a>
+    <a class="tile tonton" href="https://www.tonton.com.my/"><div class="icon">◉</div>Tonton<span>Drama Melayu</span></a>
+    <a class="tile dm" href="https://www.dailymotion.com/"><div class="icon">◆</div>Dailymotion<span>Video</span></a>
+    <a class="tile twitch" href="https://m.twitch.tv/"><div class="icon">◈</div>Twitch<span>Live stream</span></a>
+    <a class="tile google" href="https://www.google.com/"><div class="icon">⌕</div>Google<span>Cari apa-apa</span></a>
+  </div>
+
+  <footer>Nak cari sesuatu? Taip di app X50 TV dalam telefon, tekan Hantar. Video dijeda bila kereta bergerak.</footer>
+
+<script>
+  function tick() {
+    var d = new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    document.getElementById('clock').textContent =
+      (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  tick(); setInterval(tick, 15000);
+</script>
+</body>
+</html>
