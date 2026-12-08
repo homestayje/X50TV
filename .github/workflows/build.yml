@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,3 +29,15 @@ jobs:
         with:
           name: X50TV-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Terbitkan APK ke Releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk X50TV.apk
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" X50TV.apk \
+            --title "X50 TV (build ${{ github.run_number }})" \
+            --notes "Muat turun X50TV.apk dan pasang di telefon. Cara guna: lihat README." \
+            --latest
